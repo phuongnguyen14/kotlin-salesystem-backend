@@ -1,0 +1,36 @@
+server:
+  port: 8085
+
+spring:
+  # Cấu hình kết nối PostgreSQL
+  datasource:
+    url: jdbc:postgresql://ballast.proxy.rlwy.net:29273/railway?sslmode=require&options=-c%20TimeZone=Asia/Ho_Chi_Minh
+    username: postgres
+    password: RuYkzfFZihGimHSkhMDyWSmyJWMFVJMK
+    driver-class-name: org.postgresql.Driver
+
+  # Cấu hình Hibernate (JPA)
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update # Tự sinh bảng khi chạy app dựa trên cấu trúc thẻ @Entity
+    show-sql: true # Bật log in các câu lệnh SQL để dễ debug
+    properties:
+      hibernate:
+        format_sql: true # Làm đẹp câu lệnh SQL in ra console
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh
+
+  # Cấu hình Redis Cache
+  data:
+    redis:
+      host: shinkansen.proxy.rlwy.net
+      port: 16857
+      password: seIvXHRhJNsXjWhENvMVJQgHMkEFhmQn
+
+  # Cấu hình Message Broker Kafka
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: sales-group
+      auto-offset-reset: earliest
