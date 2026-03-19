@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull
 
 data class OrderRequest(
     @field:NotNull(message = "User ID không được để trống")
-    val userId: Long,
+    var userId: Long,
 
     @field:NotEmpty(message = "Giỏ hàng không được để trống")
     val items: List<ItemRequest>

@@ -11,7 +11,7 @@ data class ProductRequest(
 
     @field:NotNull(message = "Giá không được để trống")
     @field:Min(value = 0, message = "Giá phải >= 0")
-    val price: BigDecimal,
+    var price: BigDecimal,
 
     @field:Min(value = 0, message = "Số lượng tồn kho phải >= 0")
     val stockQuantity: Int = 0

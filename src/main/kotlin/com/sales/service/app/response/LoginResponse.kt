@@ -4,5 +4,6 @@ data class LoginResponse(
     val userId: Long,
     val username: String,
     val email: String,
-    val fullname: String? = null
+    val fullname: String? = null,
+    val token: String? = null
 )
